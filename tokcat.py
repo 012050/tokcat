@@ -662,7 +662,7 @@ def render_base(cfg, fonts, now, snap, hist, hist_kv):
                fonts["mono"], fonts["mono_sm"])
 
     # --- center: metrics (cache hit / mtp hit / prefill / decode / running /
-    #     TOTAL) ---
+    #     waiting / TOTAL) ---
     hx0, hx1 = mx0 + 6, mx1 - 6
     if snap.online:
         hit = f"{snap.cache_rate * 100:.0f}%" if snap.cache_rate is not None else "—"
@@ -670,11 +670,13 @@ def render_base(cfg, fonts, now, snap, hist, hist_kv):
         pre = _rate(snap.prefill_tps)
         dec = _rate(snap.decode_tps)
         run = str(snap.running)
+        wait = str(snap.waiting)
     else:
-        hit = mtp = pre = dec = run = "—"
+        hit = mtp = pre = dec = run = wait = "—"
     ry = 64
     for label, value in (("cache hit", hit), ("mtp hit", mtp),
-                         ("prefill", pre), ("decode", dec), ("× running", run)):
+                         ("prefill", pre), ("decode", dec), ("× running", run),
+                         ("waiting", wait)):
         d.text((hx0, ry), label, font=fonts["mono_sm"], fill=dim)
         vw = d.textlength(value, font=fonts["mono_sm"])
         d.text((hx1 - vw, ry), value, font=fonts["mono_sm"], fill=fg)
