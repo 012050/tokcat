@@ -43,5 +43,6 @@ title_size = 22
 time_size = 18
 mono_size = 18
 mono_small_size = 14
-mono_xs_size = 12   # in-flight request list (P4)
+mono_xs_size = 12   # graph label row (P4)
+inflight_size = 10  # in-flight request list only (2026-12-03)
 badge_size = 14

@@ -192,6 +192,7 @@ def load_fonts(cfg):
         "mono": ttf("DejaVuSansMono.ttf", f["mono_size"]),
         "mono_sm": ttf("DejaVuSansMono.ttf", f["mono_small_size"]),
         "mono_xs": ttf("DejaVuSansMono.ttf", f["mono_xs_size"]),
+        "inflight": ttf("DejaVuSansMono.ttf", f["inflight_size"]),
     }
 
 
@@ -693,7 +694,7 @@ def render_base(cfg, fonts, now, snap, hist, hist_kv):
         d.text((lx0 + 6, by0 + 28), "n/a", font=fonts["mono_sm"], fill=dim)
     elif snap.in_flight:
         draw_request_list(d, lx0 + 6, by0 + 28, lx1 - lx0 - 12,
-                          list(snap.in_flight), fonts["mono_xs"], fg)
+                          list(snap.in_flight), fonts["inflight"], fg)
     else:
         d.text((lx0 + 6, by0 + 28), "—", font=fonts["mono_sm"], fill=dim)
 
